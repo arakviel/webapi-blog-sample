@@ -1,0 +1,356 @@
+### WebApiBlogSample API Tests
+### Базовий URL для всіх запитів
+@baseUrl = http://localhost:5242/api
+
+###############################################################################
+### USERS API - Управління користувачами
+###############################################################################
+
+### 1. Отримати список всіх користувачів (з пагінацією)
+GET {{baseUrl}}/users?page=1&pageSize=10&sortBy=createdAt&sortDirection=desc
+Accept: application/json
+
+### 2. Отримати список користувачів з пошуком
+GET {{baseUrl}}/users?search=admin&page=1&pageSize=5
+Accept: application/json
+
+### 3. Отримати користувача за ID
+GET {{baseUrl}}/users/1
+Accept: application/json
+
+### 4. Створити нового користувача
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "username": "newuser",
+  "email": "newuser@example.com",
+  "fullName": "Новий Користувач",
+  "bio": "Це новий користувач системи"
+}
+
+### 5. Оновити користувача
+PUT {{baseUrl}}/users/1
+Content-Type: application/json
+
+{
+  "email": "updated@example.com",
+  "fullName": "Оновлене Ім'я",
+  "bio": "Оновлена біографія користувача",
+  "isActive": true
+}
+
+### 6. Отримати пости користувача
+GET {{baseUrl}}/users/1/posts?page=1&pageSize=5
+Accept: application/json
+
+### 7. Видалити користувача
+DELETE {{baseUrl}}/users/3
+Accept: application/json
+
+###############################################################################
+### POSTS API - Управління постами
+###############################################################################
+
+### 8. Отримати список всіх постів
+GET {{baseUrl}}/posts?page=1&pageSize=10&sortBy=createdAt&sortDirection=desc
+Accept: application/json
+
+### 9. Отримати пости з фільтрацією за автором
+GET {{baseUrl}}/posts?authorId=1&isPublished=true&page=1&pageSize=5
+Accept: application/json
+
+### 10. Отримати пости з фільтрацією за тегом
+GET {{baseUrl}}/posts?tagId=1&page=1&pageSize=5
+Accept: application/json
+
+### 11. Пошук постів за текстом
+GET {{baseUrl}}/posts?search=ASP.NET&page=1&pageSize=5
+Accept: application/json
+
+### 12. Отримати пост за ID
+GET {{baseUrl}}/posts/1
+Accept: application/json
+
+### 13. Отримати пост за slug
+GET {{baseUrl}}/posts/by-slug/welcome-to-our-blog
+Accept: application/json
+
+### 14. Створити новий пост
+POST {{baseUrl}}/posts
+Content-Type: application/json
+
+{
+  "title": "Новий пост про Entity Framework",
+  "summary": "Детальний огляд можливостей Entity Framework Core",
+  "content": "Entity Framework Core - це сучасний ORM для .NET додатків. Він надає потужні можливості для роботи з базами даних...",
+  "slug": "entity-framework-core-guide",
+  "isPublished": true,
+  "authorId": 1,
+  "tagIds": [1, 2]
+}
+
+### 15. Оновити пост
+PUT {{baseUrl}}/posts/1
+Content-Type: application/json
+
+{
+  "title": "Оновлений заголовок поста",
+  "summary": "Оновлений короткий опис",
+  "content": "Оновлений контент поста з додатковою інформацією...",
+  "isPublished": true,
+  "tagIds": [1, 2, 3]
+}
+
+### 16. Видалити пост
+DELETE {{baseUrl}}/posts/2
+Accept: application/json
+
+###############################################################################
+### COMMENTS API - Управління коментарями
+###############################################################################
+
+### 17. Отримати список коментарів
+GET {{baseUrl}}/comments?page=1&pageSize=10&sortBy=createdAt&sortDirection=desc
+Accept: application/json
+
+### 18. Отримати коментарі до конкретного поста
+GET {{baseUrl}}/comments?postId=1&page=1&pageSize=5
+Accept: application/json
+
+### 19. Отримати коментарі конкретного автора
+GET {{baseUrl}}/comments?authorId=1&page=1&pageSize=5
+Accept: application/json
+
+### 20. Отримати тільки схвалені коментарі
+GET {{baseUrl}}/comments?isApproved=true&page=1&pageSize=10
+Accept: application/json
+
+### 21. Отримати коментар за ID
+GET {{baseUrl}}/comments/1
+Accept: application/json
+
+### 22. Створити новий коментар до поста
+POST {{baseUrl}}/comments
+Content-Type: application/json
+
+{
+  "content": "Це дуже цікавий пост! Дякую за корисну інформацію.",
+  "postId": 1,
+  "authorId": 2
+}
+
+### 23. Створити відповідь на коментар
+POST {{baseUrl}}/comments
+Content-Type: application/json
+
+{
+  "content": "Повністю погоджуюся з вашою думкою!",
+  "postId": 1,
+  "authorId": 1,
+  "parentCommentId": 1
+}
+
+### 24. Оновити коментар
+PUT {{baseUrl}}/comments/1
+Content-Type: application/json
+
+{
+  "content": "Оновлений текст коментаря з додатковими деталями.",
+  "isApproved": true
+}
+
+### 25. Видалити коментар
+DELETE {{baseUrl}}/comments/2
+Accept: application/json
+
+###############################################################################
+### TAGS API - Управління тегами
+###############################################################################
+
+### 26. Отримати список всіх тегів
+GET {{baseUrl}}/tags?page=1&pageSize=10&sortBy=name&sortDirection=asc
+Accept: application/json
+
+### 27. Пошук тегів за назвою
+GET {{baseUrl}}/tags?search=ASP&page=1&pageSize=5
+Accept: application/json
+
+### 28. Отримати тег за ID
+GET {{baseUrl}}/tags/1
+Accept: application/json
+
+### 29. Створити новий тег
+POST {{baseUrl}}/tags
+Content-Type: application/json
+
+{
+  "name": "C# Programming",
+  "slug": "csharp-programming",
+  "description": "Статті про програмування на C#",
+  "color": "#239B56"
+}
+
+### 30. Оновити тег
+PUT {{baseUrl}}/tags/1
+Content-Type: application/json
+
+{
+  "name": "ASP.NET Core Advanced",
+  "description": "Просунуті техніки ASP.NET Core",
+  "color": "#8E44AD",
+  "isActive": true
+}
+
+### 31. Видалити тег
+DELETE {{baseUrl}}/tags/4
+Accept: application/json
+
+###############################################################################
+### LIKES API - Система лайків
+###############################################################################
+
+### 32. Поставити лайк посту
+POST {{baseUrl}}/likes?userId=2
+Content-Type: application/json
+
+{
+  "postId": 1
+}
+
+### 33. Поставити лайк коментарю
+POST {{baseUrl}}/likes?userId=1
+Content-Type: application/json
+
+{
+  "commentId": 1
+}
+
+### 34. Зняти лайк (повторний запит)
+POST {{baseUrl}}/likes?userId=2
+Content-Type: application/json
+
+{
+  "postId": 1
+}
+
+### 35. Отримати лайк за ID
+GET {{baseUrl}}/likes/1
+Accept: application/json
+
+### 36. Отримати всі лайки поста
+GET {{baseUrl}}/likes/post/1?page=1&pageSize=10
+Accept: application/json
+
+### 37. Отримати всі лайки коментаря
+GET {{baseUrl}}/likes/comment/1?page=1&pageSize=10
+Accept: application/json
+
+###############################################################################
+### ТЕСТОВІ СЦЕНАРІЇ З ПОМИЛКАМИ
+###############################################################################
+
+### 38. Спроба створити користувача з існуючим email
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "email": "admin@blog.com",
+  "fullName": "Тестовий Користувач"
+}
+
+### 39. Спроба отримати неіснуючого користувача
+GET {{baseUrl}}/users/999
+Accept: application/json
+
+### 40. Спроба створити пост з неіснуючим автором
+POST {{baseUrl}}/posts
+Content-Type: application/json
+
+{
+  "title": "Тестовий пост",
+  "content": "Контент поста",
+  "authorId": 999,
+  "isPublished": true,
+  "tagIds": []
+}
+
+### 41. Спроба створити коментар до неіснуючого поста
+POST {{baseUrl}}/comments
+Content-Type: application/json
+
+{
+  "content": "Коментар до неіснуючого поста",
+  "postId": 999,
+  "authorId": 1
+}
+
+### 42. Спроба поставити лайк з невалідними даними
+POST {{baseUrl}}/likes?userId=1
+Content-Type: application/json
+
+{
+  "postId": 1,
+  "commentId": 1
+}
+
+###############################################################################
+### КОМПЛЕКСНІ СЦЕНАРІЇ
+###############################################################################
+
+### 43. Створення повного циклу: користувач -> пост -> коментар -> лайк
+
+# Крок 1: Створити користувача
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "username": "blogger",
+  "email": "blogger@example.com",
+  "fullName": "Професійний Блогер",
+  "bio": "Пишу про технології"
+}
+
+### 44. Створити тег для нового поста
+POST {{baseUrl}}/tags
+Content-Type: application/json
+
+{
+  "name": "Tutorial",
+  "slug": "tutorial",
+  "description": "Навчальні матеріали",
+  "color": "#3498DB"
+}
+
+### 45. Створити пост від нового користувача (ID буде 3)
+POST {{baseUrl}}/posts
+Content-Type: application/json
+
+{
+  "title": "Мій перший пост",
+  "summary": "Це мій перший пост у блозі",
+  "content": "Детальний опис того, як я почав вести блог...",
+  "slug": "my-first-post",
+  "isPublished": true,
+  "authorId": 3,
+  "tagIds": [4]
+}
+
+### 46. Додати коментар до нового поста
+POST {{baseUrl}}/comments
+Content-Type: application/json
+
+{
+  "content": "Вітаю з першим постом! Дуже цікаво!",
+  "postId": 2,
+  "authorId": 1
+}
+
+### 47. Поставити лайк новому посту
+POST {{baseUrl}}/likes?userId=1
+Content-Type: application/json
+
+{
+  "postId": 2
+}
